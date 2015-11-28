@@ -1,1 +1,1 @@
-Welcome to the FastECC wiki!
+[NTT: Number-theoretic transform](https://github.com/Bulat-Ziganshin/FastECC/wiki/NTT:-Number-theoretic-transform): what one need to know in order to implement N*logN Reed-Solomon error-correction codes
