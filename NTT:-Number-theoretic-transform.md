@@ -25,8 +25,12 @@ The idea behind Reed-Solomon `n+k` encoding (i.e. with `n` source words and `k` 
 
 Therefore, all that we need are guarantees that any `n` lines of the `(I,M)` combined matrix form a invertible matrix. If that's true, then we have an [MDS code](https://en.wikipedia.org/wiki/Erasure_code#Optimal_erasure_codes) - we can lose any `k` words and restore the original data from `n` remaining ones.
 
-There are so many approaches to ensure that matrices are invertible:
+There are so many ways to ensure that matrices are invertible:
 * We can use [non-systematic code](https://en.wikipedia.org/wiki/Systematic_code), i.e. code where all `n+k` codes are computed rather than include `n` original and `k` computed codes. Non-systematic codes are ok, for example, for data transfer over noisy channels. So we just multiply source `A` vector by Vandermonde `(n+k)*n` matrix generated from `n+k` different `a[i]` numbers. It's guaranteed that any `n` different `a[i]` numbers form an invertible Vandermonde matrix, so we can restore from any `n` remaining words after a loss.
 * Plank proposed to start with Vandermonde `(n+k)*n` matrix and then apply the [Gaussian elimination](https://en.wikipedia.org/wiki/Gaussian_elimination) in order to convert it to some `(I,M)` matrix. As far as we perform this operation only once per a lot of ECC computations, we can ignore the time required by this operation.
 * PAR2 format employs `(I,V)` encoding matrix, i.e. it employs Vandermonde `k*n` matrix to compute `k` ecc words while employing the systematic code. Despite of special form of `a[i]` used in their Vandermonde matrix, the restoration matrix is sometimes non-invertible. But it seems to be a good compromise between the speed/complexity of computations and recovery strength.
 * Persicum proposed us to use the [Cauchy matrix](https://en.wikipedia.org/wiki/Cauchy_matrix) of the form `M[i,j] = 1/(n+i+j)` (and it probably was empoyed by RAR5). He said that it guarantees invertability of any `n*n` submatrix of `(I,M)`, but i have no idea whether it's true.
+
+# NTT for RS encoding and decoding in N*logN time
+
+The first and most obvious idea to perform RS encoding in N*logN time is to compute non-systematic code: extend `n` source words with zeroes to `n+k`, NTT them and send `n+k` words produced to the channel. We are done!
