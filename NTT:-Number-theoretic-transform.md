@@ -34,3 +34,5 @@ There are so many ways to ensure that matrices are invertible:
 # NTT for RS encoding and decoding in N*logN time
 
 The first and most obvious idea to perform RS encoding in N*logN time is to compute non-systematic code: extend `n` source words with zeroes to `n+k`, NTT them and send `n+k` words produced to the channel. We are done!
+
+This can be written as `C = V(a)*ext(A)` where `ext(A)` is a source vector `A` extended with zeroes to `n+k` elements, `C` is encoded vector send to the channel, `V(a)` is Vandermonde `(n+k)*(n+k)` matix produced by powers of `a`, i.e. `(1, a, a**2 ... a**(n+k-1)` and `a` is a primitive root of 1 of power `n+k`.
